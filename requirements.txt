@@ -1,0 +1,49 @@
+# Core Dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# ML and NLP
+sentence-transformers==2.3.1
+transformers==4.37.2
+torch==2.1.2
+faiss-cpu==1.7.4
+rank-bm25==0.2.2
+
+# Data Processing
+numpy==1.26.3
+pandas==2.1.4
+nltk==3.8.1
+spacy==3.7.2
+
+# Configuration
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# API and Web
+httpx==0.26.0
+python-multipart==0.0.6
+
+# Evaluation and Metrics
+scikit-learn==1.4.0
+scipy==1.11.4
+
+# Testing
+pytest==7.4.4
+pytest-cov==4.1.0
+pytest-asyncio==0.23.3
+
+# Utilities
+tqdm==4.66.1
+loguru==0.7.2
+rich==13.7.0
+
+# Document Processing
+pypdf==4.0.1
+python-docx==1.1.0
+markdown==3.5.2
+
+# Optional: For advanced features
+# openai==1.10.0  # If using OpenAI for query transformation
+# anthropic==0.8.1  # If using Claude

@@ -1,0 +1,76 @@
+# Production-Grade RAG System Configuration
+
+# Model Configuration
+models:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  cross_encoder_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  query_transformer_model: "google/flan-t5-base"
+  device: "cpu"  # or "cuda" if GPU available
+
+# Retrieval Configuration
+retrieval:
+  dense_top_k: 20
+  sparse_top_k: 20
+  rrf_constant: 60
+  final_top_k: 10
+
+# Re-ranking Configuration
+reranking:
+  enabled: true
+  top_n: 10
+  batch_size: 32
+
+# Query Transformation Configuration
+query_transformation:
+  enabled: true
+  strategy: "expansion"  # Options: expansion, rewriting, hyde
+  max_length: 128
+
+# Document Processing Configuration
+chunking:
+  strategy: "sentence"  # Options: fixed, sentence, semantic
+  chunk_size: 512
+  chunk_overlap: 50
+  min_chunk_size: 100
+
+# Indexing Configuration
+indexing:
+  batch_size: 32
+  use_gpu: false
+  normalize_embeddings: true
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_enabled: true
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8080"
+  max_query_length: 512
+  timeout: 30
+
+# Paths Configuration
+paths:
+  corpus_dir: "data/corpus"
+  index_dir: "data/indexes"
+  ground_truth_dir: "data/ground_truth"
+  dense_index_file: "data/indexes/faiss_index.bin"
+  sparse_index_file: "data/indexes/bm25_index.pkl"
+  metadata_file: "data/indexes/metadata.json"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rag_system.log"
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "mrr"
+    - "ndcg@5"
+    - "ndcg@10"
+  relevance_threshold: 0.5
+  save_results: true
+  results_dir: "evaluation/results"

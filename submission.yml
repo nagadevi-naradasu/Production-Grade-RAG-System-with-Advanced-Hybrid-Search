@@ -1,0 +1,95 @@
+# Submission Configuration for Automated Evaluation
+
+# Setup Commands
+setup:
+  - name: "Install Dependencies"
+    command: "pip install -r requirements.txt"
+    timeout: 300
+  
+  - name: "Generate Sample Data"
+    command: "python scripts/sample_data_generator.py"
+    timeout: 60
+  
+  - name: "Build Indexes"
+    command: "python scripts/build_indexes.py"
+    timeout: 600
+
+# Evaluation Commands
+evaluation:
+  - name: "Run Evaluation Suite"
+    command: "python scripts/run_evaluation.py"
+    timeout: 900
+    output_files:
+      - "evaluation/results/evaluation_results.json"
+      - "evaluation/results/evaluation_report.md"
+
+# API Testing
+api:
+  - name: "Start API Server"
+    command: "uvicorn src.api.main:app --host 0.0.0.0 --port 8000"
+    background: true
+    health_check:
+      url: "http://localhost:8000/health"
+      timeout: 60
+      interval: 5
+  
+  - name: "Test API Endpoint"
+    command: "python -c \"import requests; r = requests.post('http://localhost:8000/api/query', json={'query': 'What is RAG?', 'final_top_k': 5}); print(r.status_code); assert r.status_code == 200\""
+    timeout: 30
+
+# Unit Tests
+tests:
+  - name: "Run Unit Tests"
+    command: "pytest tests/ -v -m 'not slow'"
+    timeout: 120
+  
+  - name: "Run Metric Tests"
+    command: "pytest tests/test_metrics.py -v"
+    timeout: 60
+
+# Validation Checks
+validation:
+  required_files:
+    - "config/config.yaml"
+    - "src/pipeline/rag_pipeline.py"
+    - "src/retrieval/fusion.py"
+    - "src/indexing/dense_indexer.py"
+    - "src/indexing/sparse_indexer.py"
+    - "src/reranking/cross_encoder.py"
+    - "evaluation/metrics.py"
+    - "ARCHITECTURE.md"
+    - "README.md"
+  
+  required_metrics:
+    - "mrr"
+    - "ndcg@5"
+    - "ndcg@10"
+  
+  minimum_scores:
+    mrr: 0.5
+    ndcg@10: 0.5
+
+# Environment
+environment:
+  python_version: "3.8+"
+  required_packages:
+    - "fastapi"
+    - "sentence-transformers"
+    - "faiss-cpu"
+    - "rank-bm25"
+    - "transformers"
+    - "torch"
+    - "pytest"
+
+# Documentation
+documentation:
+  architecture: "ARCHITECTURE.md"
+  readme: "README.md"
+  api_docs: "Auto-generated via FastAPI at /docs"
+
+# Metadata
+metadata:
+  project_name: "Production-Grade RAG System"
+  version: "1.0.0"
+  author: "RAG System Team"
+  description: "Advanced hybrid search RAG system with cross-encoder re-ranking"
